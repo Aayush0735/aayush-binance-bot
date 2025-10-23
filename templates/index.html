@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Place Your Order</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>🛍️ Order Portal</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flashes">
+        {% for category, message in messages %}
+          <li class="{{ category }}">{{ message }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('place_order') }}" method="POST">
+      <label>Item Name:</label><br>
+      <input type="text" name="item" placeholder="Enter item name"><br><br>
+
+      <label>Quantity:</label><br>
+      <input type="number" name="quantity" min="1"><br><br>
+
+      <button type="submit">Place Order</button>
+    </form>
+
+    {% if orders %}
+    <h2>🧾 Current Orders</h2>
+    <ul>
+      {% for o in orders %}
+        <li>{{ o.item }} — {{ o.quantity }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</body>
+</html>
