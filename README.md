@@ -42,7 +42,3 @@ templates/
    python -m src.webapp
    # open http://127.0.0.1:5000
    ```
-
-## Notes
-- Do not commit real API keys.
-- The OCO implementation for futures is simulated.
